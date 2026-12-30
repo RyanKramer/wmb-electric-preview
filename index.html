@@ -110,7 +110,102 @@ dd{overflow-wrap:anywhere;min-width:0}.contact dl{grid-template-columns:auto min
  .contact .btn-primary{background:#fff;color:#17202a;border-color:#fff}
 @media(max-width:859px){.brand{flex:1 1 0}.brand img{min-width:0;flex:0 1 auto}.site-header .call-m,.site-header .menu{flex-shrink:0}.brand{margin-right:.25rem}.brand span{overflow-wrap:anywhere}}
 </style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Electrician", "name": "WMB Electric", "url": "https://ryankramer.github.io/wmb-electric-preview/", "telephone": "+18018304929", "image": "https://ryankramer.github.io/wmb-electric-preview/img/hero-960.webp", "address": {"@type": "PostalAddress", "addressLocality": "Payson", "addressRegion": "UT", "addressCountry": "US"}, "areaServed": [{"@type": "City", "name": "Payson"}, {"@type": "City", "name": "Santaquin"}, {"@type": "City", "name": "Spanish Fork"}, {"@type": "City", "name": "Springville"}, {"@type": "City", "name": "Provo"}, {"@type": "City", "name": "Orem"}, {"@type": "City", "name": "American Fork"}, {"@type": "City", "name": "Lehi"}, {"@type": "City", "name": "Eagle Mountain"}], "email": "wmbelectric@gmail.com", "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Electrical Repairs"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Remodels & New Construction"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Lighting Installation"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "EV Charging Stations"}}, {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Backup Generators"}}]}</script>
-</head><body class="wmb-electric">
+<!-- dd-preview-tracking:start --><script id="dd-preview-tracking" data-preview="wmb-electric-preview">
+(function(){
+try{
+var w=window,d=document,n=navigator,l=w.location;
+if(w.__ddPreviewTracking)return;
+w.__ddPreviewTracking=true;
+var id='G-Z9Q2L8X9FH',self=d.currentScript;
+var slug=(self&&self.getAttribute('data-preview'))||l.pathname.split('/')[1]||'';
+var q=new URLSearchParams(l.search);
+var skip=q.get('qa')==='1'||q.get('dd_ignore')==='1';
+var sk='dd_preview_qa:'+slug;
+function get(s,k){try{return w[s].getItem(k);}catch(e){return null;}}
+function set(s,k,v){try{if(v===null)w[s].removeItem(k);else w[s].setItem(k,v);}catch(e){}}
+if(q.get('qa')==='0')set('sessionStorage',sk,null);
+if(q.get('dd_ignore')==='0'){set('localStorage','dd_ignore',null);set('sessionStorage',sk,null);}
+if(q.get('dd_ignore')==='1')set('localStorage','dd_ignore','1');
+if(skip)set('sessionStorage',sk,'1');
+if(skip||get('sessionStorage',sk)==='1'||get('localStorage','dd_ignore')==='1'){
+ d.addEventListener('click',function(e){
+  try{
+   var a=e.target&&e.target.closest&&e.target.closest('a[href]');
+   if(!a)return;
+   var u=new URL(a.href,l.href);
+   if(u.origin===l.origin&&u.pathname.indexOf('/'+slug+'/')===0){
+    u.searchParams.set('qa','1');a.href=u.href;
+   }
+  }catch(err){}
+ },true);
+ return;
+}
+var ua=n.userAgent||'';
+if(l.hostname!=='ryankramer.github.io'||n.webdriver||!ua||/headless|lighthouse|chrome-lighthouse|pagespeed|bot|crawl|spider|slurp|phantomjs|selenium|puppeteer|playwright|cypress|facebookexternalhit|curl|python|wget/i.test(ua))return;
+var common={preview_slug:slug,page_title:'DD-preview: '+slug};
+w.dataLayer=w.dataLayer||[];
+w.gtag=w.gtag||function(){w.dataLayer.push(arguments);};
+var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+id;
+(d.head||d.documentElement).appendChild(s);
+w.gtag('js',new Date());
+w.gtag('set',common);
+w.gtag('config',id,{send_page_view:false,page_title:common.page_title,allow_google_signals:false,allow_ad_personalization_signals:false});
+function send(name,extra){
+try{
+var p={preview_slug:slug,page_title:common.page_title,page_location:l.origin+l.pathname,page_path:l.pathname};
+if(extra)for(var k in extra)p[k]=extra[k];
+w.gtag('event',name,p);
+}catch(e){}
+}
+var sentScroll={};var started=false,seconds=0,maxScroll=0,scrolled=false,lastReported=-1;
+function start(){
+if(started)return;started=true;
+send('page_view');
+send('preview_open');
+}
+if(d.prerendering)d.addEventListener('prerenderingchange',start,{once:true});else start();
+function noteScroll(){scrolled=true;}
+w.addEventListener('wheel',noteScroll,{passive:true});
+w.addEventListener('touchmove',noteScroll,{passive:true});
+w.addEventListener('keydown',noteScroll,{passive:true});
+w.addEventListener('pointerdown',noteScroll,{passive:true});
+w.addEventListener('scroll',function(){
+if(!started||!scrolled)return;
+var e=d.documentElement,h=Math.max(e.scrollHeight,d.body?d.body.scrollHeight:0);
+var pct=h?Math.min(100,Math.round(((w.scrollY||e.scrollTop||0)+w.innerHeight)/h*100)):0;
+if(pct>maxScroll)maxScroll=pct;
+[25,50,75,90].forEach(function(t){
+if(maxScroll>=t&&!sentScroll[t]){sentScroll[t]=true;send('preview_scroll_'+t,{percent_scrolled:t});}
+});
+},{passive:true});
+setInterval(function(){
+if(!started||d.visibilityState!=='visible')return;
+seconds++;
+if(seconds===10)send('preview_engaged',{seconds:10});
+if(seconds===30||seconds===60||seconds===120)send('preview_time_'+seconds,{seconds:seconds});
+},1000);
+d.addEventListener('click',function(e){
+try{
+if(!started||!e.target||!e.target.closest)return;
+var a=e.target.closest('a,button,summary');
+if(!a)return;
+var href=a.getAttribute('href')||'';
+var name=/^tel:/i.test(href)?'preview_click_phone':/^mailto:/i.test(href)?'preview_click_email':/^sms:/i.test(href)?'preview_click_sms':'preview_click';
+var target=href.split(/[?#]/)[0];
+if(/^(tel|mailto|sms):/i.test(href))target=href.split(':')[0]+':';
+send(name,{preview_target:target.slice(0,100),transport_type:'beacon'});
+}catch(err){}
+},true);
+function leave(){
+if(!started||seconds===lastReported)return;
+lastReported=seconds;
+send('preview_leave',{seconds:seconds,percent_scrolled:maxScroll,transport_type:'beacon'});
+}
+d.addEventListener('visibilitychange',function(){if(d.visibilityState==='hidden')leave();});
+w.addEventListener('pagehide',leave);
+}catch(e){}
+})();
+</script><!-- dd-preview-tracking:end --></head><body class="wmb-electric">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap hdr">
 <a class="brand" href="index.html"><img src="img/logo.webp" alt="WMB Electric logo" width="392" height="350"><span>WMB Electric</span></a>
